@@ -1505,7 +1505,6 @@ h2 em{font-style:normal;color:var(--g)}
 <div class="jr" id="jr" hidden role="dialog" aria-modal="true" aria-labelledby="jrTitle">
   <div class="jr-h"><div class="wrap">
     <div class="t"><button class="jr-x" type="button" id="jrClose" aria-label="Close">×</button><div><b id="jrTitle">Job request</b><small id="jrStep">Step 1 of 5</small></div></div>
-    <button class="jr-fill" type="button" id="jrFill">Fill example</button>
   </div></div>
   <div class="jr-prog"><i id="jrBar" style="width:20%"></i></div>
   <div class="jr-main" id="jrMain"><div class="wrap">
@@ -1623,7 +1622,6 @@ h2 em{font-style:normal;color:var(--g)}
     $("jrStep").textContent=s==="done"?"Sent":s==="em"?"Emergency":"Step "+n+" of 5";
     $("jrBack").hidden=(s===1||s==="done"||s==="em");
     $("jrNext").textContent=s===5?"Send request":s==="done"?"Close":s==="em"?"Not an emergency? Go back":"Continue";
-    $("jrFill").hidden=LIVE||s==="done";
     $("jrErr").textContent="";
     $("jrMain").scrollTop=0;
   }
@@ -1770,21 +1768,6 @@ h2 em{font-style:normal;color:var(--g)}
   ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
   drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
 
-  function photoSample(label,bg){
-    const c=document.createElement("canvas");c.width=300;c.height=300;const g=c.getContext("2d");
-    g.fillStyle=bg;g.fillRect(0,0,300,300);g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=4;g.strokeRect(95,50,110,190);
-    for(let y=75;y<220;y+=18){g.beginPath();g.moveTo(110,y);g.lineTo(140,y);g.moveTo(160,y);g.lineTo(190,y);g.stroke();}
-    g.fillStyle="rgba(0,0,0,.45)";g.fillRect(0,262,300,38);g.fillStyle="#fff";g.font="15px sans-serif";g.fillText("Sample · "+label,12,286);
-    return {name:label,url:c.toDataURL("image/png")};
-  }
-  $("jrFill").addEventListener("click",()=>{
-    state.svc=new Set(["Panel / breakers","New circuits / renovation"]);state.urg="In the next few weeks";
-    $("f-addr").value="12 Example Rd";$("f-town").value="Sabattus";$("f-year").value="1960–1990";$("f-amp").value="100A";state.prop="House";
-    $("f-desc").value="Panel is the original 100A from the late 70s. Breakers trip when the AC and dryer run at the same time. Would like a quote to go to 200A, and maybe add an outlet in the garage while you're here.";
-    if(!state.photos.length)state.photos=[photoSample("panel, door open","#3E4447"),photoSample("panel label","#55514A"),photoSample("garage wall","#4A4F52")];
-    $("f-name").value="Jordan Lee";$("f-tel").value="(555) 010-2231";$("f-email").value="jordan@example.com";state.pref="Text";$("f-src").value="Google Maps";
-    renderAll();drawThumbs();$("jrErr").textContent="";
-  });
   document.querySelector(".demo-note").hidden=LIVE;
   renderAll();
 })();
