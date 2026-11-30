@@ -1153,8 +1153,8 @@ h2 em{font-style:normal;color:var(--g)}
 .brand-logo{display:inline-flex;align-items:center;padding:0;border:0;background:none}
 .brand-logo img{height:64px;width:auto}
 /* hero: stronger white wash so the text reads over the bright kitchen */
-@media (min-width:901px){.hero2::before{background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.84) 38%,rgba(255,255,255,.55) 56%,rgba(255,255,255,0) 72%)!important}}
-@media (max-width:900px){.hero2::before{background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.82) 60%,rgba(255,255,255,.5) 100%)}}
+/* navbar: logo and buttons out to the edges instead of the 1280px column */
+.hdr .w{max-width:none;padding-left:clamp(16px,2.5vw,40px);padding-right:clamp(16px,2.5vw,40px)}
 .qt2-bg{transform:none;object-position:50% 70%}
 /* about: real photo instead of placeholder */
 .aphoto-real{margin:0;padding:0;border:0;background:none;display:block;position:relative;overflow:hidden;border-radius:16px}
@@ -1204,7 +1204,7 @@ h2 em{font-style:normal;color:var(--g)}
 
 <main id="top">
 <section class="hero hero2" id="home">
-  <img class="h2bg" src="img/kitchen-lighting-1600.webp" srcset="img/kitchen-lighting-800.webp 800w, img/kitchen-lighting-1600.webp 1600w" sizes="100vw" alt="Kitchen with new pendant and recessed lighting installed by Solid Ground Electric" fetchpriority="high">
+  <img class="h2bg" src="img/hero-house-2000.webp" srcset="img/hero-house-800.webp 800w, img/hero-house-1600.webp 1600w, img/hero-house-2000.webp 2000w" sizes="128vw" alt="A craftsman-style home among pine trees overlooking a lake and hills in Maine" fetchpriority="high">
   <div class="w h2in">
     <h1>Residential Electrical Services <em>Across Central &amp; Southern Maine</em></h1>
     <p class="h2lead">From troubleshooting to new builds, we handle every kind of residential electrical work. We’ll get to you as quickly as we can and make sure it’s done right.</p>
