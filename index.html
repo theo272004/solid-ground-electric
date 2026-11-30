@@ -1156,6 +1156,9 @@ h2 em{font-style:normal;color:var(--g)}
 /* navbar: logo and buttons out to the edges instead of the 1280px column */
 .hdr .w{max-width:none;padding-left:clamp(16px,2.5vw,40px);padding-right:clamp(16px,2.5vw,40px)}
 .qt2-bg{transform:none;object-position:50% 70%}
+/* about: empty frame until Isaac's photo arrives */
+.aphoto-empty{border:0;padding:0;background:#F3F5F2;border-radius:16px}
+@media (max-width:900px){.aphoto-empty{display:none}}
 /* about: real photo instead of placeholder */
 .aphoto-real{margin:0;padding:0;border:0;background:none;display:block;position:relative;overflow:hidden;border-radius:16px}
 .aphoto-real img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
@@ -1616,7 +1619,8 @@ h2 em{font-style:normal;color:var(--g)}
 
 <section class="sec" id="about">
   <div class="w about">
-    <figure class="aphoto aphoto-real"><img src="img/ev-charger-shingle-800.webp" srcset="img/ev-charger-shingle-800.webp 800w, img/ev-charger-shingle-1600.webp 1600w" sizes="(max-width:900px) 100vw, 40vw" alt="EV charger and meter installed by Isaac on a shingled home in Maine" loading="lazy" decoding="async"><figcaption>A recent install by Isaac</figcaption></figure>
+    <!-- Isaac's photo goes here: replace this div with <img src="img/isaac.webp" alt="Isaac, owner of Solid Ground Electric"> (portrait, about 4:5) -->
+    <div class="aphoto aphoto-empty" aria-hidden="true"></div>
     <div>
       <span class="eyebrow">About</span>
       <h2>Meet your electrician</h2>
