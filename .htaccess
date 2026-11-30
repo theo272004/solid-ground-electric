@@ -1,0 +1,31 @@
+# Force HTTPS (Bluehost gives a free SSL certificate)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Use the bare domain (no www) so Google sees one site
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Unknown pages go home
+ErrorDocument 404 /
+
+# Settings file is never served
+<Files "mail-config.php">
+  Require all denied
+</Files>
+
+# Room for up to 10 phone photos
+<IfModule mod_php.c>
+  php_value upload_max_filesize 20M
+  php_value post_max_size 30M
+  php_value max_file_uploads 20
+</IfModule>
+
+# Cache images and icons for a month
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>

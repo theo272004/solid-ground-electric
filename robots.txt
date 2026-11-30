@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /send.php
+Disallow: /mail-config.php
+
+Sitemap: https://solidgroundelectric.co/sitemap.xml

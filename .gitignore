@@ -1,0 +1,4 @@
+# Never commit the mailbox password: set smtp_pass only on the server
+mail-config.local.php
+*.zip
+error_log
