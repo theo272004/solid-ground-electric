@@ -1365,6 +1365,10 @@ h2 em{font-style:normal;color:var(--g)}
 .rv-wrap .jf-reviews-read-more{color:var(--g)!important}
 .rv-wrap .jf-reviews-pagination-bullet{border-color:var(--dark)!important}
 .rv-wrap .jf-reviews-pagination-bullet.jf-google-reviews-is-active{background:var(--dark)!important}
+/* service cards: the face you see is the one you click (Safari hit-tests hidden 3D faces) */
+.sc-b{pointer-events:none;cursor:pointer}
+.sc-card:hover .sc-b,.sc-card:focus-within .sc-b,.sc-card.flip .sc-b{pointer-events:auto}
+.sc-card:hover .sc-f,.sc-card:focus-within .sc-f,.sc-card.flip .sc-f{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1510,7 +1514,7 @@ h2 em{font-style:normal;color:var(--g)}
 </section>
 
 <section class="qt2" id="how" aria-label="Request a quote">
-  <img class="qt2-bg" src="img/basement-renovation-1600.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="qt2-bg" src="img/open-living-1200.webp" srcset="img/open-living-800.webp 800w, img/open-living-1200.webp 1200w" sizes="100vw" style="object-position:50% 62%" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <i class="qt2-fade" aria-hidden="true"></i>
   <div class="w qt2-in">
     <div class="qt2-txt">
@@ -1865,7 +1869,7 @@ h2 em{font-style:normal;color:var(--g)}
   }
   function open(pre){
     lastFocus=document.activeElement;
-    if(pre)pre.split("|").forEach(x=>{if(SERVICES.includes(x))state.svc.add(x);});
+    if(pre){const s=pre.split("|").filter(x=>SERVICES.includes(x));if(s.length)state.svc=new Set(s);}
     renderAll();$("jr").hidden=false;document.body.style.overflow="hidden";show(1);
     setTimeout(()=>$("jrClose").focus(),30);
   }
@@ -2114,6 +2118,12 @@ h2 em{font-style:normal;color:var(--g)}
   function start(){if(!t)t=setInterval(function(){go((i+1)%vs.length);},3200);}
   function stop(){clearInterval(t);t=null;}
   if("IntersectionObserver" in window){new IntersectionObserver(function(e){e[0].isIntersecting?start():stop();},{threshold:.3}).observe(ph);}else start();
+})();
+
+(function(){
+  /* service cards: a click anywhere on the back opens the form with that service picked */
+  document.querySelectorAll(".sc-b").forEach(function(b){var go=b.querySelector(".sc-go");if(!go)return;
+    b.addEventListener("click",function(e){if(!e.target.closest(".sc-go"))go.click();});});
 })();
 </script>
 </body>
