@@ -1363,12 +1363,17 @@ h2 em{font-style:normal;color:var(--g)}
 .rv-wrap .jf-reviews-list{padding-top:8px!important}
 .rv-wrap .jf-reviews-widget,.rv-wrap .jf-reviews-widget *{color:var(--ink)}
 .rv-wrap .jf-reviews-read-more{color:var(--g)!important}
-.rv-wrap .jf-reviews-pagination-bullet{border-color:var(--dark)!important}
-.rv-wrap .jf-reviews-pagination-bullet.jf-google-reviews-is-active{background:var(--dark)!important}
+.rv-wrap .jf-reviews-pagination-bullet{background:transparent!important;border:0!important;box-shadow:none!important}
+.rv-wrap .jf-reviews-pagination-bullet span{background:#C3CCC0!important}
+.rv-wrap .jf-reviews-pagination-bullet.jf-google-reviews-is-active span{background:var(--dark)!important}
 /* service cards: the face you see is the one you click (Safari hit-tests hidden 3D faces) */
 .sc-b{pointer-events:none;cursor:pointer}
 .sc-card:hover .sc-b,.sc-card:focus-within .sc-b,.sc-card.flip .sc-b{pointer-events:auto}
 .sc-card:hover .sc-f,.sc-card:focus-within .sc-f,.sc-card.flip .sc-f{pointer-events:none}
+/* mobile: bottom bar appears once the hero buttons scroll away; gallery's last photo fills the row */
+.mbar{transition:transform .25s ease}
+.mbar:not(.on){transform:translateY(110%)}
+@media (max-width:900px){.gal2>.gi:nth-child(7){grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -2124,6 +2129,13 @@ h2 em{font-style:normal;color:var(--g)}
   /* service cards: a click anywhere on the back opens the form with that service picked */
   document.querySelectorAll(".sc-b").forEach(function(b){var go=b.querySelector(".sc-go");if(!go)return;
     b.addEventListener("click",function(e){if(!e.target.closest(".sc-go"))go.click();});});
+})();
+
+(function(){
+  /* mobile bar: hidden while the hero's own buttons are on screen */
+  var bar=document.querySelector(".mbar"),hb=document.querySelector(".hero .btn");if(!bar)return;
+  if(!hb||!("IntersectionObserver" in window)){bar.classList.add("on");return;}
+  new IntersectionObserver(function(e){bar.classList.toggle("on",!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}).observe(hb);
 })();
 </script>
 </body>
