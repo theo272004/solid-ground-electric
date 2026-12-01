@@ -14,6 +14,9 @@ ErrorDocument 404 /
 <Files "mail-config.php">
   Require all denied
 </Files>
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
 
 # Room for up to 10 phone photos
 <IfModule mod_php.c>
