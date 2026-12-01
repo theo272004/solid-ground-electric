@@ -4,10 +4,9 @@
 if (!defined('SGE_MAILER')) { http_response_code(403); exit; }
 
 return [
-  /* Where job requests arrive. In cPanel > Forwarders, jobs@ is forwarded to the owner's Gmail. */
-  'to'        => 'jobs@solidgroundelectricllc.com',
-  /* Extra copy. Leave '' while the forwarder is on, or every request arrives twice.
-     Only fill it (e.g. 'solidgroundelectric26@gmail.com') if you do NOT create the forwarder. */
+  /* Where job requests arrive: the owner's Gmail. Customer replies to the confirmation also go here. */
+  'to'        => 'solidgroundelectric26@gmail.com',
+  /* Extra copy to another address (optional). */
   'bcc'       => '',
 
   /* Mailbox that SENDS the emails. Create it in Bluehost > Email Accounts. */
