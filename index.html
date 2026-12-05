@@ -1169,6 +1169,7 @@ h2 em{font-style:normal;color:var(--g)}
 /* about: real photo instead of placeholder */
 .aphoto-real{margin:0;padding:0;border:0;background:none;display:block;position:relative;overflow:hidden;border-radius:16px}
 .aphoto-real img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+@media (max-width:900px){.aphoto-real{aspect-ratio:4/5;max-width:420px;width:100%;margin-inline:auto}}
 .aphoto-real figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px}
 .ft2 .brand-logo img{height:96px}
 @media (max-width:640px){.brand-logo img{height:48px}}
@@ -1648,8 +1649,7 @@ h2 em{font-style:normal;color:var(--g)}
 
 <section class="sec" id="about">
   <div class="w about">
-    <!-- Isaac's photo goes here: replace this div with <img src="img/isaac.webp" alt="Isaac, owner of Solid Ground Electric"> (portrait, about 4:5) -->
-    <div class="aphoto aphoto-empty" aria-hidden="true"></div>
+    <figure class="aphoto aphoto-real"><img src="img/isaac.webp" width="471" height="589" alt="Isaac, owner of Solid Ground Electric, standing in an orchard" loading="lazy" decoding="async"></figure>
     <div>
       <span class="eyebrow">About</span>
       <h2>Meet your electrician</h2>
