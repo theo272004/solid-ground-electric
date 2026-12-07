@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Arial, sans-serif">
+  <rect width="900" height="640" fill="#fff"/>
+  <text x="450" y="38" text-anchor="middle" font-size="22" font-weight="bold">Simulador 4-20 mA con potenciómetro (reóstato)</text>
+
+  <g fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round">
+    <!-- Cable superior: fuente + -> resistencia fija -> pot -> In1 + -->
+    <path d="M100 250 V150 H280"/>
+    <path d="M400 150 H500"/>
+    <path d="M600 150 H715"/>
+    <!-- resistencia fija -->
+    <path d="M280 150 l10 0 l10 -22 l20 44 l20 -44 l20 44 l20 -44 l10 22 l10 0" stroke="#b45309"/>
+    <!-- potenciometro como reostato -->
+    <path d="M500 150 l10 0 l8 -22 l16 44 l16 -44 l16 44 l16 -44 l8 22 l10 0" stroke="#1d4ed8"/>
+    <!-- cursor unido al extremo -->
+    <path d="M570 92 V70 H670 V150" stroke="#1d4ed8"/>
+    <path d="M570 92 l-8 -14 M570 92 l8 -14" stroke="#1d4ed8"/>
+    <path d="M570 92 V118" stroke="#1d4ed8"/>
+    <path d="M570 118 l-7 -12 M570 118 l7 -12" stroke="#1d4ed8"/>
+    <!-- bajada a In1 -->
+    <path d="M715 150 V270"/>
+    <path d="M715 330 V460 H470"/>
+    <!-- medidor -->
+    <circle cx="440" cy="460" r="30" fill="#fff"/>
+    <path d="M410 460 H100 V320"/>
+    <!-- fuente 24V -->
+    <path d="M70 250 H130"/>
+    <path d="M85 290 H115" stroke-width="6"/>
+  </g>
+
+  <!-- Fuente -->
+  <path d="M100 250 V250" stroke="#111"/>
+  <text x="100" y="232" text-anchor="middle" font-size="22" font-weight="bold" fill="#c00">+</text>
+  <text x="100" y="322" text-anchor="middle" font-size="26" font-weight="bold" fill="#111" transform="translate(0,0)"> </text>
+  <text x="145" y="302" font-size="18" font-weight="bold">24 VDC</text>
+  <text x="62" y="305" font-size="24" font-weight="bold">−</text>
+
+  <!-- Medidor mA -->
+  <text x="440" y="466" text-anchor="middle" font-size="18" font-weight="bold">mA</text>
+  <text x="440" y="510" text-anchor="middle" font-size="14" fill="#444">multímetro en serie (calibrar)</text>
+
+  <!-- Etiquetas -->
+  <text x="340" y="105" text-anchor="middle" font-size="17" font-weight="bold" fill="#b45309">R fija 1,2 kΩ (1 W)</text>
+  <text x="570" y="198" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">Pot 5 kΩ / 10 kΩ</text>
+  <text x="570" y="219" text-anchor="middle" font-size="14" fill="#1d4ed8">cursor unido a un extremo</text>
+
+  <!-- Bloque de entrada -->
+  <rect x="690" y="215" width="180" height="150" rx="8" fill="#f3f4f6" stroke="#111" stroke-width="3"/>
+  <text x="780" y="240" text-anchor="middle" font-size="16" font-weight="bold">Entrada</text>
+  
+  <text x="735" y="276" font-size="16" font-weight="bold">In1 (+)</text>
+  <text x="735" y="336" font-size="16" font-weight="bold">In1 (−)</text>
+  <circle cx="715" cy="270" r="6" fill="#111"/>
+  <circle cx="715" cy="330" r="6" fill="#111"/>
+  <text x="740" y="135" font-size="15" fill="#444">4-20 mA</text>
+
+  <!-- Corriente -->
+  <text x="450" y="300" text-anchor="middle" font-size="16" fill="#444">I = 24 V / (R fija + R pot)</text>
+  <text x="450" y="322" text-anchor="middle" font-size="16" fill="#444">1,2 kΩ → 20 mA  |  6 kΩ → 4 mA</text>
+
+  <!-- Pines del potenciometro -->
+  <g transform="translate(90,540)">
+    <text x="0" y="-8" font-size="15" font-weight="bold">Pines del 3590S (3 terminales):</text>
+    <rect x="0" y="5" width="260" height="38" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="45" y="30" text-anchor="middle" font-size="14">1 extremo</text>
+    <text x="130" y="30" text-anchor="middle" font-size="14" font-weight="bold">2 CURSOR</text>
+    <text x="215" y="30" text-anchor="middle" font-size="14">3 extremo</text>
+    <text x="290" y="30" font-size="14" fill="#444">Usa 2 + 1 (o 3) y une el otro extremo al cursor</text>
+  </g>
+</svg>
